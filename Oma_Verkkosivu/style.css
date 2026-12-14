@@ -1,5 +1,123 @@
 
       body {
-    background-color: #F4EFE6; /* Lämmin hiekka / pergamentti */
-    color: #2C2A29;            /* Tummanruskea/hiilenmusta teksti */
+    background-color: #e3d5bb; /* taustanväri muutos */
+    }
+
+body.toinen-sivu {
+    background-color: #f3fad4; 
+}
+
+body.kolmas-sivu {
+    background-color: #fdf0d6; 
+}
+
+body.neljäs-sivu {
+    background-color: #f5e1d1; 
+}
+
+body {
+    margin: 0;
+    font-family: sans-serif; /* sama fontti kaikkialle */
+}
+
+.yläpalkki {
+    background-color: #d97742;   /* Erottuva lämmin terrakotta-väri */
+    display: flex;               /* Linkit vierekkäin */
+    gap: 25px;                   /* Väli linkkien välillä */
+    padding: 12px 24px;          /* Sisäinen tila tekstin ympärillä */
+    
+    /* Nämä tekevät palkista pienen laatikon koko sivun levyisen sijaan: */
+    width: fit-content;          /* Leveys määräytyy vain tekstien mukaan */
+    margin: 15px;                /* Irti sivun ylä- ja vasemmasta reunasta */
+    border-radius: 10px;         /* Pyöristetyt kulmat */
+}
+
+/* Isompi fontti linkeille */
+.yläpalkki a {
+    color: #ffffff;              /* Valkoinen teksti */
+    text-decoration: none;       /* Ei alleviivausta */
+    font-family: sans-serif;     /* Selkeä fontti */
+    font-size: 20px;             /* Isompi fonttikoko (voit säätää esim. 18px–24px) */
+    font-weight: bold;
+}
+
+/* Väri muuttuu, kun hiiri viedään päälle */
+.yläpalkki a:hover {
+    color: #1e2b1d;              /* Tummanvihreä korostus */
+}
+
+/* Pieni palkki sivun lopussa */
+.alapalkki {
+    background-color: #3b593f;   /* Metsänvihreä tausta (tai valitse haluamasi väri) */
+    width: fit-content;          /* Palkki on vain tekstin levyinen */
+    padding: 12px 24px;          /* Sisäinen tila tekstin ympärillä */
+    margin: 40px 15px 20px 15px; /* Tekee tilaa yläpuolelle (40px) ja sivun reunoihin */
+    border-radius: 10px;         /* Pyöristetyt kulmat */
+}
+
+/* Linkin tekstin ulkoasu */
+.alapalkki a {
+    color: #ffffff;              /* Valkoinen teksti */
+    text-decoration: none;       /* Poistaa alleviivauksen */
+    font-family: sans-serif;     /* Selkeä fontti */
+    font-size: 18px;             /* Sopiva fonttikoko */
+    font-weight: bold;
+}
+
+/* Korostus, kun hiiri viedään linkin päälle */
+.alapalkki a:hover {
+    color: #f4ebd9;              /* Vaalea hiekan sävy */
+    text-decoration: underline;  /* Näyttää alleviivauksen osoittaessa */
+}
+
+/* Estää liian suuria kuvia leventämästä sivua mobiilissa */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Mobiilisäännöt (aktivoituvat, kun ruudun leveys on alle 600px) */
+@media (max-width: 600px) {
+    
+    /* Sallii yläpalkin linkkien rivittyä allekkain tai kahdelle riville */
+    .yläpalkki {
+        flex-wrap: wrap;
+        width: auto;
+        justify-content: center;
+        gap: 12px;
+        padding: 10px 15px;
+    }
+
+    /* Pienentää yläpalkin tekstiä hieman puhelimella */
+    .yläpalkki a {
+        font-size: 16px;
+    }
+
+    /* Keskittää alapalkin ja sovittaa sen ruudulle */
+    .alapalkki {
+        width: auto;
+        text-align: center;
+        margin: 30px 15px 15px 15px;
+    }
+}
+/* Kortin perustyyli */
+.dino-kortti {
+  background-color: #e7c158;
+  border: 1px solid #ddd9b9;
+  border-radius: 12px;
+  padding: 20px;
+  width: 280px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  
+  /* Tämä tekee muutoksesta pehmeän eikä töksähtävän */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Mitä tapahtuu, kun hiiri viedään päälle */
+.dino-kortti:hover {
+  /* Nostaa korttia 8 pikseliä ylöspäin */
+  transform: translateY(-8px);
+  
+  /* Tummentaa ja suurentaa varjoa, jolloin kortti näyttää kohoavan */
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.2);
 }
